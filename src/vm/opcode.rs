@@ -8,4 +8,7 @@ pub enum OpCode {
     IMul = 0x04,
     LoadConst = 0x05,
     Print = 0x06,
+    Jump = 0x07,
+    JumpIfZero = 0x08,
+    Dup = 0x09,
 }
