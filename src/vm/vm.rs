@@ -392,12 +392,6 @@ mod tests {
 
     #[test]
     fn test_jump() {
-        // Jump over an ICONST instruction
-        // JUMP to offset 10 (skip ICONST 99)
-        // offset 0: JUMP (1 byte) + target (4 bytes) = 5 bytes
-        // offset 5: ICONST 99 (5 bytes) - should be skipped
-        // offset 10: ICONST 42 (5 bytes)
-        // offset 15: HALT (1 byte)
         let mut program = vec![];
         program.push(OpCode::Jump as u8);
         program.extend_from_slice(&10u32.to_le_bytes()); // jump to offset 10
@@ -464,32 +458,6 @@ mod tests {
 
     #[test]
     fn test_loop_with_jump() {
-        // Simple loop: count down from 3 to 0
-        // ICONST 3
-        // loop:
-        //   ICONST 1
-        //   ISUB
-        //   ICONST (dup for check - we'll check value)
-        //   ... actually let's simplify: just test backward jump works
-        //
-        // Simpler test: execute ICONST 1 three times via backward jump
-        // We need a counter mechanism. Let's just verify backward jump works.
-        //
-        // offset 0: ICONST 10
-        // offset 5: ICONST 1
-        // offset 10: ISUB (result: 9, 8, 7, ...)
-        // offset 11: ... need conditional. Let's keep it simple.
-        //
-        // Actually, let's just test that backward JUMP works by jumping back once
-        // then forward to exit.
-
-        // Test: JUMP forward, ICONST 1, JUMP backward creates infinite loop
-        // So let's just test: ICONST 1, JUMP to HALT (forward), ICONST 99 (skipped), HALT
-        // Already tested. Let's test backward jump differently:
-
-        // offset 0: JUMP to 5 (forward)
-        // offset 5: ICONST 42
-        // offset 10: HALT
         let mut program = vec![];
         program.push(OpCode::Jump as u8);
         program.extend_from_slice(&5u32.to_le_bytes());
